@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b2vnyon17nkrj"]
+
+[ext_resource type="Texture2D" uid="uid://bi02vovbq3yer" path="res://level/checkboard.png" id="1_hgrid"]
+[ext_resource type="PackedScene" uid="uid://bx8tuc2d060bn" path="res://level/slope.glb" id="2_a0dt8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4hjbm"]
+albedo_color = Color(0.33333334, 0.6666667, 0.33333334, 1)
+albedo_texture = ExtResource("1_hgrid")
+uv1_triplanar = true
+
+[node name="Map" type="Node3D" unique_id=1375648280]
+
+[node name="Ground" type="CSGBox3D" parent="." unique_id=98428745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+use_collision = true
+size = Vector3(50, 0.2, 50)
+material = SubResource("StandardMaterial3D_4hjbm")
+
+[node name="Wall1" type="CSGBox3D" parent="." unique_id=684921933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020904541, 9.848358, -6.150883)
+use_collision = true
+size = Vector3(15.330994, 19.696716, 3.5742188)
+
+[node name="slope" parent="." unique_id=1505599906 instance=ExtResource("2_a0dt8")]
+transform = Transform3D(10.47, 0, 0, 0, 10.47, 0, 0, 0, 10.47, -7.3651133, 0, 8.212688)
+
+[editable path="slope"]

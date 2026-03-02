@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ca8fn3dcro1r6"]
+
+[ext_resource type="PackedScene" uid="uid://dcuxwct8eo3ag" path="res://player/player.tscn" id="2_h7iqs"]
+[ext_resource type="PackedScene" uid="uid://b07xl5vwitygs" path="res://mob/mob.tscn" id="3_4fuuu"]
+[ext_resource type="PackedScene" uid="uid://b2vnyon17nkrj" path="res://map/map.tscn" id="3_h7iqs"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_h7iqs"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_4fuuu"]
+sky_material = SubResource("ProceduralSkyMaterial_h7iqs")
+
+[sub_resource type="Environment" id="Environment_dxrkv"]
+background_mode = 2
+sky = SubResource("Sky_4fuuu")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="Game" type="Node3D" unique_id=69146884]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=501420671]
+environment = SubResource("Environment_dxrkv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1964141169]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=353577744 instance=ExtResource("2_h7iqs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9764576, 4.335564)
+
+[node name="Mob" parent="." unique_id=725446081 instance=ExtResource("3_4fuuu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9764576, 0)
+
+[node name="Map" parent="." unique_id=1958020890 instance=ExtResource("3_h7iqs")]
